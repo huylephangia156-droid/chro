@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHROMIUM (Cr - 24) - Thép Không Gỉ, Mạ Crom &amp; Hồng Ngọc Ruby</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, Space Grotesk & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            950: '#020617',
+                        },
+                        cr24: {
+                            ice: '#38bdf8',
+                            silver: '#cbd5e1',
+                            ruby: '#f43f5e',
+                            amber: '#f59e0b',
+                            emerald: '#10b981',
+                        }
+                    },
+                    boxShadow: {
+                        'cr24-ice': '0 0 28px rgba(56, 189, 248, 0.36), 0 0 56px rgba(203, 213, 225, 0.18)',
+                        'cr24-ruby': '0 0 28px rgba(244, 63, 94, 0.36), 0 0 56px rgba(245, 158, 11, 0.18)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Lưới tọa độ khoa học tinh tế trên nền slate-950 */
+        .cr24-grid {
+            background-color: #020617;
+            background-image:
+                linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(244, 63, 94, 0.04) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        /* Hiệu ứng kính mờ chuẩn khoa học hiện đại */
+        .glass {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+    </style>
+</head>
+<body class="cr24-grid text-slate-200 font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200 overflow-x-hidden">
+
+    <!-- Ánh sáng nền bạc-crom xanh băng, hồng ngọc ruby của Cr³⁺ & vàng-cam của Cr⁶⁺ -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-44 -left-44 w-[32rem] h-[32rem] bg-sky-500/12 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -right-44 w-[36rem] h-[36rem] bg-rose-600/12 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-1/4 w-[28rem] h-[28rem] bg-amber-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- 1. THANH ĐIỀU HƯỚNG DÍNH PHÍA TRÊN -->
+    <nav class="sticky top-0 z-50 backdrop-blur-xl bg-slate-950/85 border-b border-sky-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-3">
+                <!-- Logo Cr-24 · CHROMIUM -->
+                <a href="#overview" class="flex items-center gap-3 group flex-shrink-0">
+                    <span class="px-2.5 h-9 rounded-xl bg-gradient-to-br from-sky-300 via-slate-200 to-rose-400 flex items-center justify-center text-slate-950 font-mono font-extrabold text-sm shadow-cr24-ice group-hover:scale-105 transition-transform">
+                        24 Cr
+                    </span>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold tracking-wider text-white text-sm sm:text-base leading-none">
+                            Cr-24 · CHROMIUM
+                        </span>
+                        <span class="text-[10px] font-mono text-sky-400 tracking-widest mt-0.5">
+                            ⁵²Cr (~83,79%) • [Ar] 3d⁵ 4s¹ • Cr₂O₃ / RUBY
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Liên kết điều hướng mượt mà -->
+                <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-300">
+                    <a href="#overview" class="hover:text-sky-400 transition-colors">Tổng quan</a>
+                    <a href="#atom-model" class="hover:text-rose-400 transition-colors">Mô hình nguyên tử</a>
+                    <a href="#properties-spectrum" class="hover:text-amber-400 transition-colors">Tính chất &amp; Phổ</a>
+                    <a href="#lab" class="px-3.5 py-1.5 rounded-xl bg-sky-500/15 border border-sky-400/40 text-sky-200 hover:bg-sky-500/25 hover:shadow-cr24-ice transition-all flex items-center gap-1.5">
+                        <i data-lucide="shield" class="w-4 h-4 text-sky-400"></i> Phòng thí nghiệm
+                    </a>
+                    <a href="#applications-quiz" class="hover:text-rose-300 transition-colors">Ứng dụng &amp; Trắc nghiệm</a>
+                </div>
+
+                <!-- Nút nhảy nhanh trên thiết bị di động -->
+                <div class="md:hidden">
+                    <a href="#lab" class="px-3 py-1.5 rounded-lg bg-sky-500/15 border border-sky-400/40 text-sky-200 text-xs font-mono">
+                        Lab Cr₂O₃ / Ruby
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. HERO SECTION & THẺ TUẦN HOÀN TƯƠNG TÁC Cr-24 -->
+    <header id="overview" class="relative z-10 pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-800/80 scroll-mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+                <!-- Nội dung giới thiệu & các thông số nguyên tố -->
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full glass border border-sky-500/35 text-xs font-mono">
+                        <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+                        <span class="text-sky-300">KIM LOẠI CHUYỂN TIẾP NHÓM 6, CHU KỲ 4 • Z = 24</span>
+                        <span class="text-slate-600">•</span>
+                        <span class="text-slate-200">THÉP KHÔNG GỈ &amp; MẠ CROM</span>
+                        <span class="text-slate-600">•</span>
+                        <span class="text-rose-300">HỒNG NGỌC RUBY Cr³⁺ &amp; Cr⁶⁺</span>
+                    </div>
+
+                    <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
+                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-sky-200 via-slate-100 to-rose-400">
+                            CHROMIUM (Cr - 24)
+                        </span>
+                        <span class="block text-xl sm:text-3xl lg:text-4xl font-semibold text-slate-300 mt-2">
+                            Thép Không Gỉ Chống Ăn Mòn, Mạ Crom Sáng Bóng &amp; Hồng Ngọc Ruby
+                        </span>
+                    </h1>
+
+                    <p class="text-slate-300/90 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Chromium (số hiệu nguyên tử <span class="font-mono text-sky-300 font-semibold">24</span>, nguyên tử khối chuẩn <span class="font-mono text-white font-semibold">~51,996 u</span>) sở hữu cấu hình electron đặc biệt <span class="font-mono text-amber-300 font-semibold">[Ar] 3d⁵ 4s¹</span> — đạt trạng thái <strong class="text-sky-300">bán bão hòa 3d⁵</strong> (5 electron độc thân ở phân lớp 3d) kết hợp <strong class="text-rose-300">4s¹</strong> bền vững về năng lượng. Bề mặt kim loại hình thành lớp màng thụ động <span class="font-mono text-sky-300">Cr₂O₃</span> siêu mỏng chống ăn mòn, trong khi ion <span class="font-mono text-rose-300">Cr³⁺</span> tạo sắc đỏ hồng ngọc ruby trong tinh thể corundum (Al₂O₃).
+                    </p>
+
+                    <!-- Nút hành động -->
+                    <div class="flex flex-wrap gap-4 pt-1">
+                        <a href="#lab" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-300 via-slate-200 to-rose-400 text-slate-950 font-bold text-sm sm:text-base shadow-cr24-ice hover:scale-[1.02] transition-all flex items-center gap-2">
+                            <i data-lucide="shield" class="w-4 h-4"></i> Mở Phòng Thí Nghiệm (Cr₂O₃ &amp; Ruby)
+                        </a>
+                        <a href="#atom-model" class="px-6 py-3.5 rounded-xl glass border border-rose-400/40 hover:border-rose-400 text-rose-200 font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
+                            <i data-lucide="atom" class="w-4 h-4 text-rose-400"></i> Mô Hình Nguyên Tử ⁵²Cr
+                        </a>
+                    </div>
+
+                    <!-- Bảng thông số chuẩn của Chromium -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-4">
+                        <div class="p-3.5 rounded-2xl glass border border-slate-800 hover:border-sky-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Nguyên tử khối</div>
+                            <div class="text-sm sm:text-base font-mono font-extrabold text-sky-300 mt-1">~51,996 u</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">Nhóm 6, CK 4 • Z=24</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl glass border border-slate-800 hover:border-amber-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Cấu hình e⁻</div>
+                            <div class="text-xs sm:text-sm font-mono font-bold text-white mt-1.5">[Ar] 3d⁵ 4s¹</div>
+                            <div class="text-[10px] text-amber-300 mt-0.5">3d⁵ bán bão hòa</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl glass border border-slate-800 hover:border-sky-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Khối lượng riêng</div>
+                            <div class="text-base sm:text-lg font-mono font-extrabold text-slate-100 mt-1">~7,19 g/cm³</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">Kim loại bạc ánh xanh</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl glass border border-slate-800 hover:border-amber-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Điểm nóng chảy</div>
+                            <div class="text-base sm:text-lg font-mono font-extrabold text-amber-300 mt-1">~1.907 °C</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">2.180 K</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl glass border border-slate-800 hover:border-rose-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Điểm sôi</div>
+                            <div class="text-base sm:text-lg font-mono font-extrabold text-rose-300 mt-1">~2.671 °C</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">2.944 K</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl glass border border-slate-800 hover:border-sky-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Đồng vị phổ biến</div>
+                            <div class="text-base sm:text-lg font-mono font-extrabold text-white mt-1">⁵²Cr</div>
+                            <div class="text-[10px] text-sky-300 mt-0.5">~83,79% tự nhiên</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thẻ nguyên tố Cr-24 tương tác (Nhấp để chuyển đổi giữa Chế độ A & Chế độ B) -->
+                <div class="lg:col-span-4 flex justify-center lg:justify-end">
+                    <div id="cr24PeriodicCard" role="button" tabindex="0"
+                        title="Nhấp để chuyển đổi giữa Chế độ A: Hợp kim thép không gỉ & Mạ crom (Cr⁰ / Cr³⁺) và Chế độ B: Hồng ngọc Ruby & Hợp chất màu (Cr³⁺ / Cr⁶⁺)"
+                        class="relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl glass border-2 border-sky-400/65 shadow-cr24-ice transition-all duration-500 hover:scale-[1.02]">
+
+                        <div class="flex justify-between items-start">
+                            <span id="cardZ24" class="font-mono text-4xl font-extrabold text-sky-300 transition-colors">24</span>
+                            <div class="text-right">
+                                <span id="cardModeBadge24" class="inline-block px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-200 font-mono text-xs border border-sky-400/40 transition-all">
+                                    Chế độ A: Thép không gỉ &amp; Mạ crom
+                                </span>
+                                <div class="text-xs font-mono text-slate-400 mt-1.5">2, 8, 13, 1</div>
+                            </div>
+                        </div>
+
+                        <div class="my-7 text-center">
+                            <div id="cardSymbolCr24" class="font-display text-8xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-sky-200 to-slate-300 drop-shadow-[0_0_20px_rgba(56,189,248,0.65)] transition-all duration-500">
+                                Cr
+                            </div>
+                            <div class="text-xl font-display font-bold tracking-widest text-white uppercase mt-2">
+                                Chromium
+                            </div>
+                            <div id="cardSub24" class="text-xs font-mono text-sky-300 mt-1.5">
+                                Cr⁰ / Cr³⁺ • Màng thụ động Cr₂O₃ chống ăn mòn
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-800 flex justify-between items-center font-mono text-xs">
+                            <div>
+                                <span class="text-slate-400 block text-[10px]">Nguyên tử khối</span>
+                                <span class="text-white font-bold text-sm">~51,996 u</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-slate-400 block text-[10px]">Chế độ hiển thị</span>
+                                <span id="cardMeta24" class="text-amber-300 font-bold text-sm">⁵²Cr • Cr⁰ / Cr³⁺</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-3 text-center text-[11px] font-mono text-slate-400">
+                            <i data-lucide="repeat" class="w-3.5 h-3.5 inline mr-1 text-sky-400"></i> Nhấp thẻ để đổi Chế độ A (Thép/Mạ Cr) / Chế độ B (Ruby/Màu)
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-24">
+
+        <!-- 3. MÔ HÌNH NGUYÊN TỬ ⁵²Cr TƯƠNG TÁC (HTML5 CANVAS) -->
+        <section id="atom-model" class="scroll-mt-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+                <div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                        <span class="w-2 h-8 rounded-full bg-gradient-to-b from-sky-300 to-rose-400 shadow-cr24-ice"></span>
+                        Mô Hình Nguyên Tử Chromium-52 (⁵²Cr) Tương Tác
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">
+                        Hạt nhân đồng vị phổ biến <span class="text-sky-300 font-mono">⁵²Cr (~83,79%)</span> gồm <span class="text-sky-400 font-mono">24 proton</span> và <span class="text-slate-200 font-mono">28 neutron</span> dao động nhẹ tại tâm, bao quanh bởi <span class="text-amber-300 font-mono">24 electron</span> trên 4 lớp vỏ (<span class="font-mono text-white">K: 2, L: 8, M: 13, N: 1</span>), làm nổi bật cấu hình đặc biệt <span class="font-mono text-amber-300">3d⁵ 4s¹</span>.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-300 glass px-3.5 py-2 rounded-xl border border-slate-800">
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span> Proton (24)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-200 inline-block"></span> Neutron (28)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block shadow-[0_0_8px_#fbbf24]"></span> Cấu hình 3d⁵ 4s¹</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 glass border border-slate-800 rounded-3xl p-4 sm:p-6">
+                <!-- Khung Canvas Nguyên tử Cr-52 -->
+                <div class="lg:col-span-8 relative rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center min-h-[400px] sm:min-h-[500px]" id="cr24-atom-wrapper">
+                    <canvas id="cr24AtomCanvas" class="w-full h-full block"></canvas>
+
+                    <!-- HUD thông tin nguyên tử -->
+                    <div class="absolute top-3 left-3 pointer-events-none font-mono text-[11px] sm:text-xs bg-slate-950/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-800 space-y-0.5">
+                        <div class="text-slate-300">HẠT NHÂN: <span class="text-sky-300">⁵²Cr (24p + 28n)</span></div>
+                        <div id="cr24PhotonHud" class="text-amber-300">PHOTON &amp; HÓA TRỊ 3d⁵ 4s¹: ĐANG BẬT</div>
+                    </div>
+                </div>
+
+                <!-- Bảng điều khiển & bảng thống kê phân bố từng lớp vỏ electron -->
+                <div class="lg:col-span-4 flex flex-col justify-between space-y-4 bg-slate-900/90 p-5 rounded-2xl border border-slate-800">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                            <h3 class="font-display font-bold text-white text-lg flex items-center gap-2">
+                                <i data-lucide="sliders" class="w-4 h-4 text-sky-400"></i> Điều Khiển Nguyên Tử
+                            </h3>
+                            <button type="button" id="cr24PlayPauseBtn"
+                                class="px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-200 font-mono text-xs font-bold hover:bg-sky-500/30 transition-all flex items-center gap-1.5 cursor-pointer">
+                                <i id="cr24PlayPauseIcon" data-lucide="pause" class="w-3.5 h-3.5"></i>
+                                <span id="cr24PlayPauseText">Tạm dừng</span>
+                            </button>
+                        </div>
+
+                        <!-- Thanh trượt tốc độ quay -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-1.5">
+                                <label for="cr24SpeedSlider" class="text-slate-300 font-medium">Tốc độ quay electron</label>
+                                <span id="cr24SpeedValue" class="font-mono text-sky-400 font-bold">1.0x</span>
+                            </div>
+                            <input type="range" id="cr24SpeedSlider" min="0.1" max="3" step="0.1" value="1"
+                                class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-sky-400">
+                        </div>
+
+                        <!-- Bật/tắt đường quỹ đạo -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Đường quỹ đạo</div>
+                                <div class="text-[11px] text-slate-400">4 lớp vỏ K → N</div>
+                            </div>
+                            <button type="button" id="toggleCr24OrbitsBtn" aria-pressed="true"
+                                class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-sky-400 transition-colors duration-200">
+                                <span id="toggleCr24OrbitsKnob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-slate-950 shadow transition duration-200 translate-x-5"></span>
+                            </button>
+                        </div>
+
+                        <!-- Bật/tắt hiệu ứng photon & hóa trị -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-amber-500/30">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Hiệu ứng photon &amp; hóa trị</div>
+                                <div class="text-[11px] text-slate-400">Bán bão hòa 3d⁵ &amp; 4s¹ + xung photon</div>
+                            </div>
+                            <button type="button" id="toggleCr24PhotonBtn" aria-pressed="true"
+                                class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-amber-400 transition-colors duration-200">
+                                <span id="toggleCr24PhotonKnob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-slate-950 shadow transition duration-200 translate-x-5"></span>
+                            </button>
+                        </div>
+
+                        <!-- Chuyển đổi góc nhìn 2D / 3D -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Góc nhìn 2D / 3D</div>
+                                <div class="text-[11px] text-slate-400">Mặt phẳng hoặc góc nghiêng 3D</div>
+                            </div>
+                            <button type="button" id="toggleCr243DBtn"
+                                class="px-3 py-1 rounded-lg bg-rose-500/20 border border-rose-400/40 text-rose-200 font-mono text-xs font-bold hover:bg-rose-500/30 transition-all cursor-pointer">
+                                Góc nhìn: 3D
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bảng thống kê phân bố từng lớp vỏ electron (K: 2, L: 8, M: 13, N: 1) -->
+                    <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
+                        <div class="flex justify-between items-center text-xs font-mono">
+                            <span class="text-slate-400 uppercase">Phân bố electron từng lớp</span>
+                            <span class="text-amber-300 font-bold">3d⁵ 4s¹ • Tổng 24 e⁻</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2 text-center font-mono">
+                            <div class="p-2 rounded-lg bg-slate-900 border border-slate-800">
+                                <div class="text-[10px] text-slate-400">K (n=1)</div>
+                                <div class="text-sm font-bold text-white">2</div>
+                            </div>
+                            <div class="p-2 rounded-lg bg-slate-900 border border-slate-800">
+                                <div class="text-[10px] text-slate-400">L (n=2)</div>
+                                <div class="text-sm font-bold text-white">8</div>
+                            </div>
+                            <div class="p-2 rounded-lg bg-amber-950/60 border border-amber-400/45">
+                                <div class="text-[10px] text-amber-300">M (3d⁵)</div>
+                                <div class="text-sm font-bold text-amber-200">13</div>
+                            </div>
+                            <div class="p-2 rounded-lg bg-rose-950/55 border border-rose-400/45">
+                                <div class="text-[10px] text-rose-300">N (4s¹)</div>
+                                <div class="text-sm font-bold text-rose-200">1</div>
+                            </div>
+                        </div>
+                        <div class="text-[11px] text-slate-400 font-sans pt-0.5">
+                            Lớp M (n=3) có <span class="font-mono text-slate-200">3s² 3p⁶ 3d⁵</span> = 13 electron (với 5 electron độc thân ở phân lớp <span class="font-mono text-amber-300">3d⁵</span>), còn lớp N (n=4) có <span class="font-mono text-rose-300">4s¹</span>.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. LỊCH SỬ, TÍNH CHẤT, HÓA TRỊ ĐẶC TRƯNG & BIỂU ĐỒ QUANG PHỔ (400–750 nm) -->
+        <section id="properties-spectrum" class="scroll-mt-20 space-y-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Lịch sử phát hiện năm 1797 bởi Louis Nicolas Vauquelin & nguồn gốc "chroma" -->
+                <div class="lg:col-span-6 rounded-3xl glass border border-slate-800 hover:border-sky-400/40 p-6 sm:p-7 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
+                                <i data-lucide="gem" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Khám Phá Năm 1797 &amp; Gốc Từ "Chroma"</h2>
+                                <p class="text-xs font-mono text-slate-400">Louis Nicolas Vauquelin • Khoáng vật crocoite (PbCrO₄)</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3.5 text-sm text-slate-300 leading-relaxed">
+                            <p>
+                                Năm <strong class="text-white">1797</strong>, nhà hóa học người Pháp <strong class="text-sky-300">Louis Nicolas Vauquelin</strong> đã phân tích khoáng vật <strong class="text-amber-300">crocoite (PbCrO₄)</strong> (chì cromat đỏ cam) và tách thành công oxit của một nguyên tố kim loại mới, sau đó điều chế được mẫu kim loại Chromium vào năm 1798.
+                            </p>
+                            <p>
+                                Tên gọi <strong class="text-white">Chromium</strong> xuất phát từ tiếng Hy Lạp cổ <span class="font-mono text-rose-300">"chroma"</span> nghĩa là <strong class="text-white">màu sắc</strong>, bởi các hợp chất của nguyên tố thể hiện nhiều sắc màu đặc trưng rực rỡ — từ đỏ cam của crocoite, vàng cam của cromat/dicromat đến xanh lục hoặc đỏ hồng ngọc của ion Cr³⁺.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 p-3.5 rounded-2xl bg-sky-950/35 border border-sky-400/25 text-xs text-sky-200 flex items-center gap-2.5">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-rose-300 flex-shrink-0"></i>
+                        <span><strong>Cấu hình 3d⁵ 4s¹:</strong> Sự bán bão hòa phân lớp 3d giúp ổn định năng lượng trao đổi electron và tạo nên tính chất hóa học phong phú của Chromium.</span>
+                    </div>
+                </div>
+
+                <!-- Thông số vật lý & hóa học tiêu biểu -->
+                <div class="lg:col-span-6 rounded-3xl glass border border-slate-800 hover:border-rose-400/40 p-6 sm:p-7 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center text-rose-400">
+                                <i data-lucide="shield-check" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Thông Số Vật Lý &amp; Hóa Học</h2>
+                                <p class="text-xs font-mono text-slate-400">Kim loại chuyển tiếp nhóm 6, chu kỳ 4 • Chống ăn mòn vượt trội</p>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2.5 text-sm">
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Nguyên tử khối &amp; Đồng vị</span>
+                                <span class="font-mono font-bold text-sky-300">~51,996 u • ⁵²Cr (~83,79%)</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Cấu hình electron</span>
+                                <span class="font-mono font-bold text-amber-300">[Ar] 3d⁵ 4s¹</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Khối lượng riêng</span>
+                                <span class="font-mono font-bold text-slate-100">~7,19 g/cm³</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Điểm nóng chảy / Điểm sôi</span>
+                                <span class="font-mono font-bold text-rose-300">~1.907 °C / ~2.671 °C</span>
+                            </li>
+                            <li class="flex justify-between py-2">
+                                <span class="text-slate-400">Trạng thái tiêu biểu</span>
+                                <span class="font-semibold text-slate-200 text-right">Cr⁰ (bạc sáng, thụ động hóa Cr₂O₃), Cr³⁺ (xanh lục / ruby), Cr⁶⁺ (vàng cam, oxi hóa mạnh)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-5 pt-3 border-t border-slate-800 text-xs text-slate-400 flex items-center justify-between font-mono">
+                        <span>Số hiệu nguyên tử: Z = 24</span>
+                        <span class="text-rose-300">Khả kiến: 400 – 750 nm</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bộ chuyển đổi so sánh Cr⁰, Cr³⁺ & Cr⁶⁺ + Biểu đồ quang phổ hấp thụ / phản xạ (400–750 nm) -->
+            <div class="rounded-3xl glass border border-sky-500/30 p-6 sm:p-8 shadow-cr24-ice space-y-8">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-sky-400">Hóa trị đặc trưng &amp; quang phổ khả kiến</span>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">
+                            So Sánh Cr⁰, Cr³⁺ &amp; Cr⁶⁺ + Biểu Đồ Quang Phổ Hấp Thụ / Phản Xạ (400–750 nm)
+                        </h3>
+                    </div>
+
+                    <div class="inline-flex flex-wrap rounded-2xl bg-slate-950 p-1.5 border border-slate-800 self-start gap-1">
+                        <button type="button" id="btnCrState0"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-sky-300 text-slate-950 transition-all cursor-pointer">
+                            Cr⁰ (Kim loại bạc sáng • Cr₂O₃)
+                        </button>
+                        <button type="button" id="btnCrState3"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-rose-300 hover:text-white transition-all cursor-pointer">
+                            Cr³⁺ (Xanh lục / Hồng ngọc ruby)
+                        </button>
+                        <button type="button" id="btnCrState6"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-amber-300 hover:text-white transition-all cursor-pointer">
+                            Cr⁶⁺ (Vàng cam CrO₄²⁻/Cr₂O₇²⁻)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Cột mô tả trạng thái -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <span id="crStateSwatch" class="w-6 h-6 rounded-full bg-sky-300 shadow-[0_0_16px_rgba(125,211,252,0.75)] flex-shrink-0 transition-all"></span>
+                            <span id="crStateBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-200 font-mono text-xs font-bold">
+                                Trạng thái Cr⁰ • Bạc sáng &amp; thụ động hóa
+                            </span>
+                        </div>
+
+                        <h4 id="crStateTitle" class="font-display text-xl font-bold text-white">
+                            Cr⁰ — Kim Loại Bạc Sáng, Chống Ăn Mòn / Thụ Động Hóa
+                        </h4>
+
+                        <p id="crStateDesc" class="text-sm text-slate-300 leading-relaxed">
+                            Kim loại <strong class="text-sky-300">Cr⁰</strong> có ánh bạc hơi xanh, cứng và có độ phản xạ cao. Khi tiếp xúc không khí hoặc môi trường oxi hóa thích hợp, bề mặt hình thành lớp màng oxit <strong class="text-white font-mono">Cr₂O₃</strong> cực mỏng nhưng bền chặt, ngăn cản sự ăn mòn sâu vào bên trong.
+                        </p>
+
+                        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-1.5 text-xs font-mono">
+                            <div class="text-slate-400">Đặc tính quang phổ &amp; hóa học:</div>
+                            <div id="crStateHighlight" class="text-sky-300 font-bold text-sm">Phản xạ đều dải khả kiến (400–750 nm) • Màng thụ động Cr₂O₃</div>
+                            <div id="crStateNote" class="text-slate-400 font-sans pt-1">
+                                Đây là cơ chế cốt lõi giúp thép không gỉ và lớp mạ crom giữ được độ sáng bóng và chống gỉ sét.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Biểu đồ quang phổ hấp thụ / phản xạ quang học (400–750 nm) hỗ trợ di chuột hover -->
+                    <div class="lg:col-span-7 rounded-2xl bg-slate-950 border border-slate-800 p-4 sm:p-5 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <div class="text-xs font-mono font-bold text-white">BIỂU ĐỒ QUANG PHỔ HẤP THỤ / PHẢN XẠ KHẢ KIẾN (400 – 750 nm)</div>
+                                <div id="crSpecHoverReadout" class="text-[11px] font-mono text-sky-300 mt-0.5">
+                                    Di chuột (hover) qua biểu đồ để xem bước sóng (nm), màu sắc và giải thích quang học
+                                </div>
+                            </div>
+                            <span id="crSpecModeTag" class="px-2.5 py-1 rounded-lg bg-sky-500/15 border border-sky-400/35 text-sky-200 font-mono text-[11px] self-start sm:self-auto">
+                                Phản xạ Cr⁰
+                            </span>
+                        </div>
+                        <canvas id="crSpectrumCanvas" class="w-full h-56 sm:h-64 block cursor-crosshair"></canvas>
+                        <div class="flex flex-wrap justify-between text-[11px] font-mono text-slate-400 pt-1">
+                            <span id="crCurveLegend" class="text-sky-300 font-bold">● Đường liền: Độ phản xạ quang học (Cr⁰)</span>
+                            <span class="text-rose-300">● Di chuột (hover) để xem màu &amp; giải thích</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PHÒNG THÍ NGHIỆM TƯƠNG TÁC (CHẾ ĐỘ A: THỤ ĐỘNG HÓA Cr₂O₃ | CHẾ ĐỘ B: HỒNG NGỌC RUBY & MÀU Cr) -->
+        <section id="lab" class="scroll-mt-20">
+            <div class="rounded-3xl bg-gradient-to-br from-slate-900/95 via-slate-900/90 to-sky-950/35 glass border border-sky-500/35 p-6 sm:p-10 shadow-cr24-ice">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div class="max-w-3xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-950/90 border border-sky-400/40 text-sky-300 text-xs font-mono mb-2.5">
+                            <i data-lucide="shield" class="w-3.5 h-3.5"></i> PHÒNG THÍ NGHIỆM TƯƠNG TÁC CHROMIUM
+                        </div>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+                            Thí Nghiệm Thụ Động Hóa Cr₂O₃ &amp; Quang Phổ Hồng Ngọc Ruby / Hợp Chất Cr
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base mt-1.5">
+                            Chuyển đổi giữa <strong class="text-sky-300">Chế độ A: Thụ động hóa &amp; Chống ăn mòn bề mặt Cr₂O₃</strong> và <strong class="text-rose-300">Chế độ B: Quang phổ hồng ngọc &amp; Màu sắc hợp chất Cr</strong> để điều chỉnh thông số và quan sát trực tiếp trên Canvas.
+                        </p>
+                    </div>
+
+                    <!-- Bộ chuyển đổi chế độ phòng thí nghiệm -->
+                    <div class="inline-flex rounded-2xl bg-slate-950 p-1.5 border border-slate-800 self-start">
+                        <button type="button" id="btnCrLabA"
+                            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold bg-sky-300 text-slate-950 shadow-cr24-ice transition-all cursor-pointer">
+                            Chế độ A: Thụ động hóa Cr₂O₃
+                        </button>
+                        <button type="button" id="btnCrLabB"
+                            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-rose-300 hover:text-white transition-all cursor-pointer">
+                            Chế độ B: Hồng ngọc &amp; Màu Cr
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6 items-stretch">
+                    <!-- Cột điều khiển thông số & chỉ số -->
+                    <div class="lg:col-span-5 flex flex-col justify-between space-y-5">
+
+                        <!-- Bảng điều khiển Chế độ A: Thụ động hóa & Chống ăn mòn bề mặt Cr₂O₃ -->
+                        <div id="passivationPanel" class="bg-slate-950/90 p-5 rounded-2xl border border-sky-500/30 space-y-5">
+                            <div>
+                                <div class="flex justify-between items-baseline mb-2">
+                                    <label for="oxideQualitySlider" class="text-sm font-semibold text-white">Độ dày &amp; chất lượng màng Cr₂O₃:</label>
+                                    <span id="oxideQualityValue" class="text-2xl font-mono font-extrabold text-sky-400">85%</span>
+                                </div>
+                                <input type="range" id="oxideQualitySlider" min="0" max="100" step="1" value="85"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-rose-500/70 via-amber-400 to-sky-400 accent-white">
+                                <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1">
+                                    <span>0% (Chưa thụ động)</span>
+                                    <span>50%</span>
+                                    <span>100% (Màng kín bền)</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-baseline mb-2">
+                                    <label for="envSeveritySlider" class="text-sm font-semibold text-white">Mức độ ăn mòn môi trường:</label>
+                                    <span id="envSeverityValue" class="text-2xl font-mono font-extrabold text-amber-400">55%</span>
+                                </div>
+                                <input type="range" id="envSeveritySlider" min="10" max="100" step="1" value="55"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 accent-white">
+                                <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1">
+                                    <span>10% (Không khí khô)</span>
+                                    <span>55% (Ẩm / muối nhẹ)</span>
+                                    <span>100% (Axit / ăn mòn mạnh)</span>
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-sky-950/30 border border-sky-400/25 text-xs text-slate-300 space-y-1.5 font-mono">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Khả năng ngăn oxi hóa / ăn mòn:</span>
+                                    <span id="passivationScoreText" class="text-sky-300 font-bold">81% • Bảo vệ tốt</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Bề dày màng oxit ước tính:</span>
+                                    <span id="oxideThicknessText" class="text-emerald-300 font-bold">~3,4 nm (Cr₂O₃)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bảng điều khiển Chế độ B: Quang phổ hồng ngọc & Màu sắc hợp chất Cr -->
+                        <div id="rubyPanel" class="hidden bg-slate-950/90 p-5 rounded-2xl border border-rose-500/35 space-y-5">
+                            <div>
+                                <div class="flex justify-between items-baseline mb-2">
+                                    <label for="dopingLevelSlider" class="text-sm font-semibold text-white">Nồng độ pha tạp Cr³⁺ / Mức oxi hóa:</label>
+                                    <span id="dopingLevelValue" class="text-2xl font-mono font-extrabold text-rose-400">70%</span>
+                                </div>
+                                <input type="range" id="dopingLevelSlider" min="5" max="100" step="1" value="70"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-rose-300/60 via-rose-500 to-amber-400 accent-white">
+                                <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1">
+                                    <span>5% (Hồng nhạt)</span>
+                                    <span>50%</span>
+                                    <span>100% (Đậm / bão hòa)</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-baseline mb-2">
+                                    <label for="lightSourceSlider" class="text-sm font-semibold text-white">Cường độ nguồn sáng kích thích:</label>
+                                    <span id="lightSourceValue" class="text-2xl font-mono font-extrabold text-amber-400">80%</span>
+                                </div>
+                                <input type="range" id="lightSourceSlider" min="10" max="100" step="1" value="80"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-sky-400 via-emerald-400 to-amber-400 accent-white">
+                                <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1">
+                                    <span>10%</span>
+                                    <span>55%</span>
+                                    <span>100%</span>
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-rose-950/30 border border-rose-400/25 text-xs text-slate-300 space-y-1.5 font-mono">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Hệ tinh thể &amp; vạch phát xạ:</span>
+                                    <span id="rubyLineText" class="text-rose-300 font-bold">Al₂O₃:Cr³⁺ (~694,3 nm)</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Cường độ truyền / phát sáng:</span>
+                                    <span id="rubyGlowText" class="text-amber-300 font-bold">78% • Đỏ hồng ngọc rực rỡ</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ghi chú khoa học của chế độ hiện tại -->
+                        <div id="cr24LabNoteCard" class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-sky-300">Thụ động hóa bề mặt Cr₂O₃:</strong> Khi lớp màng oxit crom (Cr₂O₃) liên tục và bám chắc trên bề mặt kim loại hoặc thép không gỉ, nó tạo hàng rào hóa học ngăn tác nhân ăn mòn xâm nhập sâu.
+                        </div>
+                    </div>
+
+                    <!-- Cột Canvas mô phỏng thí nghiệm -->
+                    <div class="lg:col-span-7 flex flex-col">
+                        <div class="relative flex-1 rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden min-h-[380px] sm:min-h-[430px]" id="cr24-lab-canvas-wrapper">
+                            <canvas id="cr24LabCanvas" class="w-full h-full block"></canvas>
+                            <div class="absolute bottom-3 left-3 right-3 flex flex-wrap justify-between items-center gap-2 pointer-events-none bg-slate-950/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-800 text-[11px] font-mono">
+                                <span id="cr24LabLeftTag" class="text-sky-300">CHẾ ĐỘ A: MÀNG THỤ ĐỘNG Cr₂O₃ &amp; CHỐNG ĂN MÒN</span>
+                                <span id="cr24LabRightTag" class="text-amber-300">HÀNG RÀO OXIT BẢO VỆ NỀN KIM LOẠI</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 4 NHÓM ỨNG DỤNG THỰC TIỄN, LƯU Ý AN TOÀN Cr(VI) & BÀI TRẮC NGHIỆM -->
+        <section id="applications-quiz" class="scroll-mt-20 space-y-16">
+            <!-- 4 nhóm ứng dụng tiêu biểu -->
+            <div class="space-y-8">
+                <div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                        <span class="w-2 h-8 rounded-full bg-gradient-to-b from-sky-300 to-rose-400 shadow-cr24-ice"></span>
+                        4 Nhóm Ứng Dụng Tiêu Biểu Của Chromium
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">
+                        Từ thép không gỉ chống ăn mòn, lớp mạ crom kỹ thuật/trang trí đến hồng ngọc ruby laser và sắc tố/hóa chất công nghiệp.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="group rounded-2xl glass border border-slate-800 hover:border-sky-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 mb-5">
+                            <i data-lucide="shield" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Thép Không Gỉ &amp; Hợp Kim Chịu Nhiệt</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Hợp kim sắt với Chromium (thường từ ~10,5% Cr trở lên cho thép không gỉ) duy trì lớp màng <span class="font-mono text-sky-300">Cr₂O₃</span> tự phục hồi, chống gỉ sét trong thiết bị y tế, bồn chứa, kiến trúc và kết cấu chịu nhiệt.
+                        </p>
+                    </div>
+
+                    <div class="group rounded-2xl glass border border-slate-800 hover:border-slate-300/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-200/15 border border-slate-300/30 flex items-center justify-center text-slate-200 mb-5">
+                            <i data-lucide="sparkles" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Mạ Crom Trang Trí &amp; Kỹ Thuật</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Lớp mạ crom mang lại độ bóng gương sáng đẹp cho chi tiết trang trí, đồng thời tăng độ cứng bề mặt, chống mài mòn và giảm ma sát cho trục piston, khuôn mẫu và chi tiết cơ khí chính xác.
+                        </p>
+                    </div>
+
+                    <div class="group rounded-2xl glass border border-slate-800 hover:border-rose-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center text-rose-400 mb-5">
+                            <i data-lucide="gem" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Hồng Ngọc Ruby &amp; Laser Trạng Thái Rắn</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Ion <span class="font-mono text-rose-300">Cr³⁺</span> thay thế một phần Al³⁺ trong tinh thể corundum (Al₂O₃) tạo nên đá quý <strong class="text-rose-200">hồng ngọc ruby</strong> và từng là môi trường hoạt tính của tia laser ruby lịch sử (~694,3 nm).
+                        </p>
+                    </div>
+
+                    <div class="group rounded-2xl glass border border-slate-800 hover:border-amber-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-5">
+                            <i data-lucide="palette" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Sắc Tố &amp; Hóa Chất Công Nghiệp</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Các hợp chất crom được dùng làm sắc tố màu, chất thuộc da và thuốc thử hóa học. <strong class="text-amber-300">Lưu ý an toàn:</strong> Hợp chất <span class="font-mono text-amber-200">Cr(VI)</span> có độc tính và nguy cơ môi trường cao, cần kiểm soát chặt chẽ và xử lý chất thải đúng quy chuẩn.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bài trắc nghiệm 3 câu hỏi về Chromium -->
+            <div class="rounded-3xl glass border border-slate-800 p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div>
+                        <span class="text-xs font-mono text-sky-400 uppercase tracking-wider">Trắc nghiệm tương tác</span>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">
+                            Kiểm Tra Nhanh Kiến Thức Về Chromium (Cr - 24)
+                        </h3>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 font-mono text-sm">
+                            Điểm: <span id="cr24QuizScore" class="text-sky-400 font-bold">0 / 3</span>
+                        </div>
+                        <button type="button" id="resetCr24QuizBtn"
+                            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 transition-colors cursor-pointer">
+                            Làm lại
+                        </button>
+                    </div>
+                </div>
+
+                <div id="cr24QuizContainer" class="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-6">
+                    <!-- Câu hỏi được render bởi JavaScript -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER KHOA HỌC -->
+    <footer class="relative z-10 border-t border-slate-800/90 bg-slate-950 mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400 font-mono">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-sky-300 to-rose-400 animate-pulse"></span>
+                <span>Cr-24 · CHROMIUM (⁵²Cr ~83,79%) • THÉP KHÔNG GỈ • MÀNG Cr₂O₃ &amp; RUBY Cr³⁺</span>
+            </div>
+            <div class="text-slate-500 text-center sm:text-right">
+                Nguyên tử khối: ~51,996 u • Cấu hình: [Ar] 3d⁵ 4s¹ • Phát hiện: 1797 (Vauquelin)
+            </div>
+        </div>
+    </footer>
+
+    <!-- MÃ JAVASCRIPT TƯƠNG TÁC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+
+            // =========================================================================
+            // 1. THẺ TUẦN HOÀN TƯƠNG TÁC Cr-24 (Chế độ A: Thép/Mạ Cr | Chế độ B: Ruby/Màu)
+            // =========================================================================
+            const cr24PeriodicCard = document.getElementById('cr24PeriodicCard');
+            const cardZ24 = document.getElementById('cardZ24');
+            const cardModeBadge24 = document.getElementById('cardModeBadge24');
+            const cardSymbolCr24 = document.getElementById('cardSymbolCr24');
+            const cardSub24 = document.getElementById('cardSub24');
+            const cardMeta24 = document.getElementById('cardMeta24');
+            let isSteelCrCard = true;
+
+            function toggleCr24CardMode() {
+                isSteelCrCard = !isSteelCrCard;
+                if (isSteelCrCard) {
+                    cr24PeriodicCard.className = 'relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl glass border-2 border-sky-400/65 shadow-cr24-ice transition-all duration-500 hover:scale-[1.02]';
+                    cardZ24.className = 'font-mono text-4xl font-extrabold text-sky-300 transition-colors';
+                    cardModeBadge24.className = 'inline-block px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-200 font-mono text-xs border border-sky-400/40 transition-all';
+                    cardModeBadge24.textContent = 'Chế độ A: Thép không gỉ & Mạ crom';
+                    cardSymbolCr24.className = 'font-display text-8xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-sky-200 to-slate-300 drop-shadow-[0_0_20px_rgba(56,189,248,0.65)] transition-all duration-500';
+                    cardSub24.className = 'text-xs font-mono text-sky-300 mt-1.5';
+                    cardSub24.textContent = 'Cr⁰ / Cr³⁺ • Màng thụ động Cr₂O₃ chống ăn mòn';
+                    cardMeta24.className = 'text-amber-300 font-bold text-sm';
+                    cardMeta24.textContent = '⁵²Cr • Cr⁰ / Cr³⁺';
+                } else {
+                    cr24PeriodicCard.className = 'relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl glass border-2 border-rose-400/65 shadow-cr24-ruby transition-all duration-500 hover:scale-[1.02]';
+                    cardZ24.className = 'font-mono text-4xl font-extrabold text-rose-300 transition-colors';
+                    cardModeBadge24.className = 'inline-block px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-200 font-mono text-xs border border-rose-400/40 transition-all';
+                    cardModeBadge24.textContent = 'Chế độ B: Hồng ngọc Ruby & Màu Cr';
+                    cardSymbolCr24.className = 'font-display text-8xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-rose-200 to-amber-300 drop-shadow-[0_0_20px_rgba(244,63,94,0.6)] transition-all duration-500';
+                    cardSub24.className = 'text-xs font-mono text-rose-300 mt-1.5';
+                    cardSub24.textContent = 'Al₂O₃:Cr³⁺ (Ruby) • Cr⁶⁺ vàng cam & "chroma"';
+                    cardMeta24.className = 'text-rose-300 font-bold text-sm';
+                    cardMeta24.textContent = 'Cr³⁺ / Cr⁶⁺ • Ruby';
+                }
+            }
+
+            cr24PeriodicCard.addEventListener('click', toggleCr24CardMode);
+            cr24PeriodicCard.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleCr24CardMode();
+                }
+            });
+
+
+            // =========================================================================
+            // 2. MÔ HÌNH NGUYÊN TỬ ⁵²Cr (24p + 28n, 4 LỚP VỎ K:2, L:8, M:13, N:1)
+            // =========================================================================
+            const atomCanvas = document.getElementById('cr24AtomCanvas');
+            const aCtx = atomCanvas.getContext('2d');
+            const atomWrapper = document.getElementById('cr24-atom-wrapper');
+
+            const cr24PlayPauseBtn = document.getElementById('cr24PlayPauseBtn');
+            const cr24PlayPauseIcon = document.getElementById('cr24PlayPauseIcon');
+            const cr24PlayPauseText = document.getElementById('cr24PlayPauseText');
+            const cr24SpeedSlider = document.getElementById('cr24SpeedSlider');
+            const cr24SpeedValue = document.getElementById('cr24SpeedValue');
+            const toggleCr24OrbitsBtn = document.getElementById('toggleCr24OrbitsBtn');
+            const toggleCr24OrbitsKnob = document.getElementById('toggleCr24OrbitsKnob');
+            const toggleCr24PhotonBtn = document.getElementById('toggleCr24PhotonBtn');
+            const toggleCr24PhotonKnob = document.getElementById('toggleCr24PhotonKnob');
+            const toggleCr243DBtn = document.getElementById('toggleCr243DBtn');
+            const cr24PhotonHud = document.getElementById('cr24PhotonHud');
+
+            let cr24AtomPlaying = true;
+            let cr24Speed = 1.0;
+            let showCr24Orbits = true;
+            let showCr24Photons = true;
+            let cr24Is3D = true;
+            let lastCr24AtomTs = 0;
+            let cr24SimTime = 0;
+
+            // Phân bố electron Chromium (Z = 24): K:2, L:8, M:13 (gồm 3d5), N:1 (4s1) = 24
+            const cr24Shells = [
+                { name: 'K', count: 2,  radiusRatio: 0.22, speed: 2.30, tiltY: 0.44, angle: 0.22 },
+                { name: 'L', count: 8,  radiusRatio: 0.42, speed: 1.75, tiltY: 0.44, angle: -0.35 },
+                { name: 'M', count: 13, radiusRatio: 0.65, speed: 1.30, tiltY: 0.44, angle: 0.48 },
+                { name: 'N', count: 1,  radiusRatio: 0.88, speed: 0.92, tiltY: 0.44, angle: -0.18 }
+            ];
+
+            // Hạt nhân Cr-52: 24 proton + 28 neutron = 52 nucleon
+            const cr24Nucleons = [];
+            const totalCr24Nucleons = 52;
+            for (let i = 0; i < totalCr24Nucleons; i++) {
+                const phi = Math.acos(1 - 2 * (i + 0.5) / totalCr24Nucleons);
+                const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+                const rLayer = Math.cbrt((i + 1) / totalCr24Nucleons);
+                cr24Nucleons.push({
+                    x: Math.sin(phi) * Math.cos(theta) * rLayer,
+                    y: Math.sin(phi) * Math.sin(theta) * rLayer,
+                    z: Math.cos(phi) * rLayer,
+                    isProton: i < 24,
+                    phase: i * 0.65
+                });
+            }
+            for (let i = cr24Nucleons.length - 1; i > 0; i--) {
+                const j = (i * 24 + 7) % (i + 1);
+                const tmp = cr24Nucleons[i].isProton;
+                cr24Nucleons[i].isProton = cr24Nucleons[j].isProton;
+                cr24Nucleons[j].isProton = tmp;
+            }
+
+            const cr24PhotonPulses = [];
+
+            function resizeCr24AtomCanvas() {
+                const rect = atomWrapper.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                atomCanvas.width = rect.width * dpr;
+                atomCanvas.height = rect.height * dpr;
+                aCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener('resize', resizeCr24AtomCanvas);
+            resizeCr24AtomCanvas();
+
+            cr24PlayPauseBtn.addEventListener('click', () => {
+                cr24AtomPlaying = !cr24AtomPlaying;
+                cr24PlayPauseIcon.setAttribute('data-lucide', cr24AtomPlaying ? 'pause' : 'play');
+                cr24PlayPauseText.textContent = cr24AtomPlaying ? 'Tạm dừng' : 'Tiếp tục';
+                if (window.lucide) window.lucide.createIcons();
+            });
+
+            cr24SpeedSlider.addEventListener('input', (e) => {
+                cr24Speed = parseFloat(e.target.value);
+                cr24SpeedValue.textContent = cr24Speed.toFixed(1) + 'x';
+            });
+
+            toggleCr24OrbitsBtn.addEventListener('click', () => {
+                showCr24Orbits = !showCr24Orbits;
+                toggleCr24OrbitsBtn.setAttribute('aria-pressed', showCr24Orbits);
+                toggleCr24OrbitsBtn.classList.toggle('bg-sky-400', showCr24Orbits);
+                toggleCr24OrbitsBtn.classList.toggle('bg-slate-700', !showCr24Orbits);
+                toggleCr24OrbitsKnob.classList.toggle('translate-x-5', showCr24Orbits);
+                toggleCr24OrbitsKnob.classList.toggle('translate-x-0', !showCr24Orbits);
+            });
+
+            toggleCr24PhotonBtn.addEventListener('click', () => {
+                showCr24Photons = !showCr24Photons;
+                toggleCr24PhotonBtn.setAttribute('aria-pressed', showCr24Photons);
+                toggleCr24PhotonBtn.classList.toggle('bg-amber-400', showCr24Photons);
+                toggleCr24PhotonBtn.classList.toggle('bg-slate-700', !showCr24Photons);
+                toggleCr24PhotonKnob.classList.toggle('translate-x-5', showCr24Photons);
+                toggleCr24PhotonKnob.classList.toggle('translate-x-0', !showCr24Photons);
+                cr24PhotonHud.textContent = showCr24Photons
+                    ? 'PHOTON & HÓA TRỊ 3d⁵ 4s¹: ĐANG BẬT'
+                    : 'PHOTON & HÓA TRỊ 3d⁵ 4s¹: ĐÃ TẮT';
+                cr24PhotonHud.className = showCr24Photons ? 'text-amber-300' : 'text-slate-500';
+            });
+
+            toggleCr243DBtn.addEventListener('click', () => {
+                cr24Is3D = !cr24Is3D;
+                toggleCr243DBtn.textContent = cr24Is3D ? 'Góc nhìn: 3D' : 'Góc nhìn: 2D';
+            });
+
+            function renderCr24Atom(timestamp) {
+                if (!lastCr24AtomTs) lastCr24AtomTs = timestamp;
+                const dt = Math.min(0.05, (timestamp - lastCr24AtomTs) / 1000);
+                lastCr24AtomTs = timestamp;
+                if (cr24AtomPlaying) {
+                    cr24SimTime += dt * cr24Speed;
+                }
+
+                const dpr = window.devicePixelRatio || 1;
+                const width = atomCanvas.width / dpr;
+                const height = atomCanvas.height / dpr;
+                const cx = width / 2;
+                const cy = height / 2;
+                const maxR = Math.min(width, height) * 0.45;
+
+                aCtx.clearRect(0, 0, width, height);
+
+                // Hiệu ứng photon & cấu hình bán bão hòa 3d⁵ 4s¹
+                if (showCr24Photons) {
+                    const pulse = 0.86 + 0.14 * Math.sin(timestamp * 0.0035);
+                    const aura = aCtx.createRadialGradient(cx, cy, 8, cx, cy, maxR * 0.94);
+                    aura.addColorStop(0, `rgba(56, 189, 248, ${0.18 * pulse})`);
+                    aura.addColorStop(0.55, `rgba(244, 63, 94, ${0.11 * pulse})`);
+                    aura.addColorStop(1, 'rgba(2, 6, 23, 0)');
+                    aCtx.fillStyle = aura;
+                    aCtx.fillRect(0, 0, width, height);
+
+                    if (cr24AtomPlaying && Math.random() < 0.08 * Math.min(2, cr24Speed)) {
+                        const ang = Math.random() * Math.PI * 2;
+                        cr24PhotonPulses.push({
+                            x: cx + Math.cos(ang) * maxR * 0.65,
+                            y: cy + Math.sin(ang) * maxR * 0.65 * (cr24Is3D ? 0.44 : 1),
+                            vx: Math.cos(ang) * 130,
+                            vy: Math.sin(ang) * 130,
+                            angle: ang,
+                            life: 1.0,
+                            phase: 0,
+                            isRuby: Math.random() > 0.5
+                        });
+                    }
+                }
+
+                for (let i = cr24PhotonPulses.length - 1; i >= 0; i--) {
+                    const p = cr24PhotonPulses[i];
+                    if (cr24AtomPlaying) {
+                        p.x += p.vx * dt;
+                        p.y += p.vy * dt;
+                        p.life -= dt * 0.95;
+                        p.phase += dt * 22;
+                    }
+                    if (p.life <= 0) {
+                        cr24PhotonPulses.splice(i, 1);
+                        continue;
+                    }
+
+                    aCtx.save();
+                    aCtx.translate(p.x, p.y);
+                    aCtx.rotate(p.angle);
+                    aCtx.beginPath();
+                    for (let wx = -12; wx <= 12; wx += 2) {
+                        const wy = Math.sin(wx * 0.45 - p.phase) * 3.5;
+                        if (wx === -12) aCtx.moveTo(wx, wy);
+                        else aCtx.lineTo(wx, wy);
+                    }
+                    aCtx.strokeStyle = p.isRuby
+                        ? `rgba(251, 113, 133, ${p.life})`
+                        : `rgba(251, 191, 36, ${p.life})`;
+                    aCtx.lineWidth = 2;
+                    aCtx.shadowBlur = 10;
+                    aCtx.shadowColor = p.isRuby ? '#fb7185' : '#fbbf24';
+                    aCtx.stroke();
+                    aCtx.restore();
+                }
+
+                const drawList = [];
+
+                cr24Shells.forEach((shell, sIdx) => {
+                    const r = maxR * shell.radiusRatio;
+                    const tiltY = cr24Is3D ? shell.tiltY : 1.0;
+                    const rot = cr24Is3D ? shell.angle : 0;
+
+                    if (showCr24Orbits) {
+                        aCtx.save();
+                        aCtx.translate(cx, cy);
+                        aCtx.rotate(rot);
+                        aCtx.scale(1, tiltY);
+                        aCtx.beginPath();
+                        aCtx.arc(0, 0, r, 0, Math.PI * 2);
+                        aCtx.strokeStyle = (sIdx === 2 || sIdx === 3)
+                            ? 'rgba(251, 191, 36, 0.36)'
+                            : 'rgba(148, 163, 184, 0.18)';
+                        aCtx.lineWidth = (sIdx === 2 || sIdx === 3) ? 1.5 : 1;
+                        aCtx.stroke();
+                        aCtx.restore();
+                    }
+
+                    const dir = sIdx % 2 === 0 ? 1 : -1;
+                    for (let e = 0; e < shell.count; e++) {
+                        const baseAngle = (e / shell.count) * Math.PI * 2;
+                        const theta = baseAngle + cr24SimTime * shell.speed * dir;
+
+                        const lx = Math.cos(theta) * r;
+                        const ly = Math.sin(theta) * r * tiltY;
+                        const rx = lx * Math.cos(rot) - ly * Math.sin(rot);
+                        const ry = lx * Math.sin(rot) + ly * Math.cos(rot);
+                        const zDepth = cr24Is3D ? Math.sin(theta) * r : 4;
+
+                        // Làm nổi bật 5 electron bán bão hòa 3d⁵ trên lớp M (e < 5) và 1 electron 4s¹ trên lớp N (sIdx === 3)
+                        const is3d5 = sIdx === 2 && e < 5;
+                        const is4s1 = sIdx === 3;
+
+                        drawList.push({
+                            type: 'electron',
+                            x: cx + rx,
+                            y: cy + ry,
+                            z: zDepth,
+                            is3d5,
+                            is4s1
+                        });
+                    }
+                });
+
+                // Hạt nhân Cr-52 dao động nhẹ tại tâm
+                const vibAmp = cr24AtomPlaying ? 1.2 : 0;
+                const nVibX = Math.sin(timestamp * 0.025) * vibAmp;
+                const nVibY = Math.cos(timestamp * 0.030) * vibAmp;
+                drawList.push({
+                    type: 'nucleus',
+                    x: cx + nVibX,
+                    y: cy + nVibY,
+                    z: 0,
+                    radius: Math.max(16, maxR * 0.105)
+                });
+
+                drawList.sort((a, b) => a.z - b.z);
+
+                drawList.forEach(item => {
+                    if (item.type === 'nucleus') {
+                        const nGlow = aCtx.createRadialGradient(item.x, item.y, 2, item.x, item.y, item.radius * 2.2);
+                        nGlow.addColorStop(0, 'rgba(56, 189, 248, 0.55)');
+                        nGlow.addColorStop(0.55, 'rgba(244, 63, 94, 0.22)');
+                        nGlow.addColorStop(1, 'rgba(2, 6, 23, 0)');
+                        aCtx.fillStyle = nGlow;
+                        aCtx.beginPath();
+                        aCtx.arc(item.x, item.y, item.radius * 2.2, 0, Math.PI * 2);
+                        aCtx.fill();
+
+                        const rotNuc = cr24SimTime * 0.5;
+                        const sortedNuc = cr24Nucleons.map(n => {
+                            const nx = n.x * Math.cos(rotNuc) - n.z * Math.sin(rotNuc);
+                            const nz = n.x * Math.sin(rotNuc) + n.z * Math.cos(rotNuc);
+                            return { ...n, rx: nx, rz: nz };
+                        }).sort((a, b) => a.rz - b.rz);
+
+                        sortedNuc.forEach(n => {
+                            const jx = Math.sin(timestamp * 0.02 + n.phase) * (vibAmp * 0.45);
+                            const jy = Math.cos(timestamp * 0.023 + n.phase) * (vibAmp * 0.45);
+                            const px = item.x + n.rx * item.radius + jx;
+                            const py = item.y + n.y * item.radius + jy;
+                            const pSize = Math.max(2.4, item.radius * 0.23);
+
+                            aCtx.beginPath();
+                            aCtx.arc(px, py, pSize, 0, Math.PI * 2);
+                            if (n.isProton) {
+                                aCtx.fillStyle = n.rz > 0 ? '#38bdf8' : '#0284c7';
+                            } else {
+                                aCtx.fillStyle = n.rz > 0 ? '#e2e8f0' : '#64748b';
+                            }
+                            aCtx.fill();
+                        });
+                    } else {
+                        const scale = cr24Is3D ? (1 + (item.z / maxR) * 0.22) : 1;
+                        const highlight = showCr24Photons && (item.is3d5 || item.is4s1);
+                        const eRad = Math.max(2.6, (highlight ? 4.4 : 3.2) * scale);
+
+                        if (highlight) {
+                            aCtx.shadowBlur = 13;
+                            aCtx.shadowColor = item.is4s1 ? '#fb7185' : '#fbbf24';
+                            aCtx.fillStyle = item.is4s1 ? '#fda4af' : '#fde68a';
+                        } else {
+                            aCtx.shadowBlur = 6;
+                            aCtx.shadowColor = '#38bdf8';
+                            aCtx.fillStyle = '#bae6fd';
+                        }
+
+                        aCtx.beginPath();
+                        aCtx.arc(item.x, item.y, eRad, 0, Math.PI * 2);
+                        aCtx.fill();
+                        aCtx.shadowBlur = 0;
+                    }
+                });
+
+                requestAnimationFrame(renderCr24Atom);
+            }
+            requestAnimationFrame(renderCr24Atom);
+
+
+            // =========================================================================
+            // 3. SO SÁNH Cr⁰, Cr³⁺ & Cr⁶⁺ + BIỂU ĐỒ QUANG PHỔ HẤP THỤ / PHẢN XẠ (400–750 nm)
+            // =========================================================================
+            const btnCrState0 = document.getElementById('btnCrState0');
+            const btnCrState3 = document.getElementById('btnCrState3');
+            const btnCrState6 = document.getElementById('btnCrState6');
+            const crStateSwatch = document.getElementById('crStateSwatch');
+            const crStateBadge = document.getElementById('crStateBadge');
+            const crStateTitle = document.getElementById('crStateTitle');
+            const crStateDesc = document.getElementById('crStateDesc');
+            const crStateHighlight = document.getElementById('crStateHighlight');
+            const crStateNote = document.getElementById('crStateNote');
+            const crSpecHoverReadout = document.getElementById('crSpecHoverReadout');
+            const crSpecModeTag = document.getElementById('crSpecModeTag');
+            const crCurveLegend = document.getElementById('crCurveLegend');
+            const crSpecCanvas = document.getElementById('crSpectrumCanvas');
+            const sCtx = crSpecCanvas.getContext('2d');
+
+            let activeCrState = 'Cr0'; // 'Cr0' | 'Cr3' | 'Cr6'
+            let crHoverWl = 694;
+
+            function syncCrStateButtons() {
+                btnCrState0.className = activeCrState === 'Cr0'
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-sky-300 text-slate-950 transition-all cursor-pointer'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-sky-300 hover:text-white transition-all cursor-pointer';
+
+                btnCrState3.className = activeCrState === 'Cr3'
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-rose-500 text-white transition-all cursor-pointer'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-rose-300 hover:text-white transition-all cursor-pointer';
+
+                btnCrState6.className = activeCrState === 'Cr6'
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-amber-400 text-slate-950 transition-all cursor-pointer'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-amber-300 hover:text-white transition-all cursor-pointer';
+            }
+
+            btnCrState0.addEventListener('click', () => {
+                activeCrState = 'Cr0';
+                syncCrStateButtons();
+                crStateSwatch.className = 'w-6 h-6 rounded-full bg-sky-300 shadow-[0_0_16px_rgba(125,211,252,0.75)] flex-shrink-0 transition-all';
+                crStateBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-200 font-mono text-xs font-bold';
+                crStateBadge.textContent = 'Trạng thái Cr⁰ • Bạc sáng & thụ động hóa';
+                crStateTitle.textContent = 'Cr⁰ — Kim Loại Bạc Sáng, Chống Ăn Mòn / Thụ Động Hóa';
+                crStateDesc.innerHTML = 'Kim loại <strong class="text-sky-300">Cr⁰</strong> có ánh bạc hơi xanh, cứng và có độ phản xạ cao. Khi tiếp xúc không khí hoặc môi trường oxi hóa thích hợp, bề mặt hình thành lớp màng oxit <strong class="text-white font-mono">Cr₂O₃</strong> cực mỏng nhưng bền chặt, ngăn cản sự ăn mòn sâu vào bên trong.';
+                crStateHighlight.textContent = 'Phản xạ đều dải khả kiến (400–750 nm) • Màng thụ động Cr₂O₃';
+                crStateNote.textContent = 'Đây là cơ chế cốt lõi giúp thép không gỉ và lớp mạ crom giữ được độ sáng bóng và chống gỉ sét.';
+                crSpecModeTag.textContent = 'Phản xạ Cr⁰';
+                crCurveLegend.textContent = '● Đường liền: Độ phản xạ quang học (Cr⁰)';
+                crCurveLegend.className = 'text-sky-300 font-bold';
+                drawCrSpectrumChart();
+            });
+
+            btnCrState3.addEventListener('click', () => {
+                activeCrState = 'Cr3';
+                syncCrStateButtons();
+                crStateSwatch.className = 'w-6 h-6 rounded-full bg-rose-500 shadow-[0_0_16px_rgba(244,63,94,0.75)] flex-shrink-0 transition-all';
+                crStateBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-400/40 text-rose-200 font-mono text-xs font-bold';
+                crStateBadge.textContent = 'Trạng thái Cr³⁺ • Xanh lục / Hồng ngọc ruby';
+                crStateTitle.textContent = 'Cr³⁺ — Xanh Lục / Hồng Ngọc Ruby Khi Pha Tạp Al₂O₃';
+                crStateDesc.innerHTML = 'Ion <strong class="text-rose-300">Cr³⁺</strong> trong tinh thể corundum (Al₂O₃) hấp thụ mạnh hai dải ở vùng tím-xanh lam (~400–430 nm) và vàng-xanh lục (~540–580 nm), để lộ sắc <strong class="text-rose-200">đỏ hồng ngọc ruby</strong> rực rỡ quanh ~694 nm; còn trong một số phức chất/dung dịch khác, Cr³⁺ có thể mang sắc xanh lục.';
+                crStateHighlight.textContent = 'Hấp thụ vùng tím-lam & xanh-vàng • Nổi bật đỏ hồng ngọc ruby (~694 nm)';
+                crStateNote.textContent = 'Sự chênh lệch trường tinh thể giữa các môi trường giải thích vì sao Cr³⁺ có thể gắn với sắc ruby lẫn xanh lục.';
+                crSpecModeTag.textContent = 'Hấp thụ Cr³⁺ (Ruby)';
+                crCurveLegend.textContent = '● Đường liền: Độ hấp thụ quang học (Cr³⁺ trong Al₂O₃)';
+                crCurveLegend.className = 'text-rose-300 font-bold';
+                drawCrSpectrumChart();
+            });
+
+            btnCrState6.addEventListener('click', () => {
+                activeCrState = 'Cr6';
+                syncCrStateButtons();
+                crStateSwatch.className = 'w-6 h-6 rounded-full bg-amber-400 shadow-[0_0_16px_rgba(251,191,36,0.75)] flex-shrink-0 transition-all';
+                crStateBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-200 font-mono text-xs font-bold';
+                crStateBadge.textContent = 'Trạng thái Cr⁶⁺ • Vàng cam & oxi hóa mạnh';
+                crStateTitle.textContent = 'Cr⁶⁺ — Vàng Cam (CrO₄²⁻ / Cr₂O₇²⁻) • Tính Oxi Hóa Mạnh';
+                crStateDesc.innerHTML = 'Trạng thái <strong class="text-amber-300">Cr⁶⁺</strong> (cromat <span class="font-mono text-white">CrO₄²⁻</span> vàng tươi và dicromat <span class="font-mono text-white">Cr₂O₇²⁻</span> da cam) hấp thụ mạnh ánh sáng bước sóng ngắn (tím - xanh lam ~400–490 nm), tạo sắc <strong class="text-amber-200">vàng cam</strong> rõ nét và có tính oxi hóa mạnh.';
+                crStateHighlight.textContent = 'Hấp thụ mạnh vùng tím-lam (~400–490 nm) • Sắc vàng cam (CrO₄²⁻ / Cr₂O₇²⁻)';
+                crStateNote.textContent = 'Cần tuân thủ nghiêm ngặt quy định an toàn và xử lý môi trường khi làm việc với hợp chất Cr(VI).';
+                crSpecModeTag.textContent = 'Hấp thụ Cr⁶⁺';
+                crCurveLegend.textContent = '● Đường liền: Độ hấp thụ quang học (Cr⁶⁺ vàng cam)';
+                crCurveLegend.className = 'text-amber-300 font-bold';
+                drawCrSpectrumChart();
+            });
+
+            function getCrColorName(wl) {
+                if (wl < 450) return 'Tím';
+                if (wl < 495) return 'Xanh lam';
+                if (wl < 570) return 'Xanh lục';
+                if (wl < 590) return 'Vàng';
+                if (wl < 625) return 'Cam';
+                return 'Đỏ';
+            }
+
+            // Giá trị đường cong (0..1): với Cr0 là độ phản xạ; với Cr3 và Cr6 là độ hấp thụ
+            function getCrSpectralCurve(wl) {
+                if (activeCrState === 'Cr0') {
+                    // Bề mặt kim loại Cr⁰ phản xạ cao tương đối đồng đều trên dải khả kiến
+                    return Math.min(1, 0.78 + 0.08 * Math.cos((wl - 520) * 0.015));
+                } else if (activeCrState === 'Cr3') {
+                    // Dải hấp thụ đặc trưng của Cr³⁺ trong ruby (Al₂O₃): vùng tím-lam (~410 nm) và xanh-vàng (~555 nm)
+                    const bandBlue = 0.88 * Math.exp(-Math.pow((wl - 412) / 30, 2));
+                    const bandGreenYellow = 0.94 * Math.exp(-Math.pow((wl - 555) / 42, 2));
+                    return Math.min(1, 0.08 + bandBlue + bandGreenYellow);
+                } else {
+                    // Cr⁶⁺ (CrO₄²⁻ / Cr₂O₇²⁻) hấp thụ mạnh ở vùng bước sóng ngắn (tím - xanh lam)
+                    const uvBlueEdge = 0.95 / (1 + Math.exp((wl - 485) / 24));
+                    return Math.min(1, 0.05 + uvBlueEdge);
+                }
+            }
+
+            function drawCrSpectrumChart() {
+                const dpr = window.devicePixelRatio || 1;
+                const rect = crSpecCanvas.getBoundingClientRect();
+                const width = rect.width || crSpecCanvas.parentElement.clientWidth - 32;
+                const height = rect.height || 240;
+                crSpecCanvas.width = width * dpr;
+                crSpecCanvas.height = height * dpr;
+                sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                sCtx.clearRect(0, 0, width, height);
+
+                const padL = 36;
+                const padR = 16;
+                const padT = 16;
+                const padB = 34;
+                const plotW = Math.max(40, width - padL - padR);
+                const plotH = Math.max(40, height - padT - padB);
+
+                const minWl = 400;
+                const maxWl = 750;
+                const spanWl = maxWl - minWl;
+
+                // Dải màu khả kiến dưới trục X
+                const visGrad = sCtx.createLinearGradient(padL, 0, padL + plotW, 0);
+                visGrad.addColorStop(0.00, '#8b5cf6');
+                visGrad.addColorStop(0.22, '#3b82f6');
+                visGrad.addColorStop(0.45, '#10b981');
+                visGrad.addColorStop(0.56, '#eab308');
+                visGrad.addColorStop(0.66, '#f97316');
+                visGrad.addColorStop(1.00, '#ef4444');
+
+                sCtx.fillStyle = visGrad;
+                sCtx.globalAlpha = 0.65;
+                sCtx.fillRect(padL, padT + plotH + 4, plotW, 7);
+                sCtx.globalAlpha = 1;
+
+                sCtx.font = '10px "JetBrains Mono", monospace';
+                sCtx.textAlign = 'center';
+                sCtx.fillStyle = '#94a3b8';
+                [400, 450, 500, 550, 600, 650, 694, 750].forEach(wl => {
+                    const x = padL + ((wl - minWl) / spanWl) * plotW;
+                    sCtx.fillStyle = wl === 694 ? '#fb7185' : '#94a3b8';
+                    sCtx.fillText(wl === 694 ? '694(ruby)' : `${wl}`, x, padT + plotH + 23);
+
+                    sCtx.beginPath();
+                    sCtx.moveTo(x, padT);
+                    sCtx.lineTo(x, padT + plotH);
+                    sCtx.strokeStyle = wl === 694 ? 'rgba(251, 113, 133, 0.28)' : 'rgba(71, 85, 105, 0.22)';
+                    sCtx.stroke();
+                });
+
+                const strokeCol = activeCrState === 'Cr0' ? '#7dd3fc' : (activeCrState === 'Cr3' ? '#fb7185' : '#fbbf24');
+                const fillCol = activeCrState === 'Cr0'
+                    ? 'rgba(125, 211, 252, 0.18)'
+                    : (activeCrState === 'Cr3' ? 'rgba(251, 113, 133, 0.22)' : 'rgba(251, 191, 36, 0.22)');
+
+                sCtx.beginPath();
+                sCtx.moveTo(padL, padT + plotH);
+                for (let px = 0; px <= plotW; px++) {
+                    const wl = minWl + (px / plotW) * spanWl;
+                    const y = padT + plotH * (1 - getCrSpectralCurve(wl));
+                    if (px === 0) sCtx.moveTo(padL + px, y);
+                    else sCtx.lineTo(padL + px, y);
+                }
+                sCtx.lineTo(padL + plotW, padT + plotH);
+                sCtx.closePath();
+                sCtx.fillStyle = fillCol;
+                sCtx.fill();
+
+                sCtx.beginPath();
+                for (let px = 0; px <= plotW; px++) {
+                    const wl = minWl + (px / plotW) * spanWl;
+                    const y = padT + plotH * (1 - getCrSpectralCurve(wl));
+                    if (px === 0) sCtx.moveTo(padL + px, y);
+                    else sCtx.lineTo(padL + px, y);
+                }
+                sCtx.strokeStyle = strokeCol;
+                sCtx.lineWidth = 2.5;
+                sCtx.stroke();
+
+                // Điểm tương tác khi di chuột (hover)
+                const hx = padL + ((crHoverWl - minWl) / spanWl) * plotW;
+                const val = getCrSpectralCurve(crHoverWl);
+                const hy = padT + plotH * (1 - val);
+
+                sCtx.strokeStyle = 'rgba(248, 250, 252, 0.35)';
+                sCtx.setLineDash([3, 3]);
+                sCtx.beginPath();
+                sCtx.moveTo(hx, padT);
+                sCtx.lineTo(hx, padT + plotH);
+                sCtx.stroke();
+                sCtx.setLineDash([]);
+
+                sCtx.beginPath();
+                sCtx.arc(hx, hy, 4.5, 0, Math.PI * 2);
+                sCtx.fillStyle = strokeCol;
+                sCtx.fill();
+
+                const metricLabel = activeCrState === 'Cr0' ? 'Phản xạ' : 'Hấp thụ';
+                let explain = '';
+                if (activeCrState === 'Cr3' && crHoverWl >= 660) {
+                    explain = 'Vùng truyền/phát xạ đỏ hồng ngọc ruby (Al₂O₃:Cr³⁺)';
+                } else if (activeCrState === 'Cr3' && (crHoverWl < 450 || (crHoverWl > 520 && crHoverWl < 595))) {
+                    explain = 'Dải hấp thụ tạo sắc đỏ hồng ngọc cho tinh thể corundum';
+                } else if (activeCrState === 'Cr6' && crHoverWl < 500) {
+                    explain = 'Hấp thụ mạnh bước sóng ngắn tạo sắc vàng cam Cr⁶⁺';
+                } else if (activeCrState === 'Cr0') {
+                    explain = 'Ánh phản xạ bạc-xanh đặc trưng của bề mặt crom';
+                } else {
+                    explain = `Màu vùng khả kiến: ${getCrColorName(crHoverWl)}`;
+                }
+
+                crSpecHoverReadout.textContent =
+                    `${Math.round(crHoverWl)} nm (${getCrColorName(crHoverWl)}) • ${metricLabel}: ${Math.round(val * 100)}% • ${explain}`;
+            }
+
+            crSpecCanvas.addEventListener('mousemove', (e) => {
+                const rect = crSpecCanvas.getBoundingClientRect();
+                const padL = 36;
+                const padR = 16;
+                const plotW = Math.max(40, rect.width - padL - padR);
+                const relX = Math.min(1, Math.max(0, (e.clientX - rect.left - padL) / plotW));
+                crHoverWl = 400 + relX * 350;
+                drawCrSpectrumChart();
+            });
+
+            crSpecCanvas.addEventListener('mouseleave', () => {
+                crHoverWl = 694;
+                drawCrSpectrumChart();
+            });
+
+            window.addEventListener('resize', drawCrSpectrumChart);
+            drawCrSpectrumChart();
+
+
+            // =========================================================================
+            // 4. PHÒNG THÍ NGHIỆM (CHẾ ĐỘ A: Cr₂O₃ | CHẾ ĐỘ B: HỒNG NGỌC RUBY & MÀU Cr)
+            // =========================================================================
+            const btnCrLabA = document.getElementById('btnCrLabA');
+            const btnCrLabB = document.getElementById('btnCrLabB');
+            const passivationPanel = document.getElementById('passivationPanel');
+            const rubyPanel = document.getElementById('rubyPanel');
+            const cr24LabNoteCard = document.getElementById('cr24LabNoteCard');
+            const cr24LabLeftTag = document.getElementById('cr24LabLeftTag');
+            const cr24LabRightTag = document.getElementById('cr24LabRightTag');
+
+            const oxideQualitySlider = document.getElementById('oxideQualitySlider');
+            const oxideQualityValue = document.getElementById('oxideQualityValue');
+            const envSeveritySlider = document.getElementById('envSeveritySlider');
+            const envSeverityValue = document.getElementById('envSeverityValue');
+            const passivationScoreText = document.getElementById('passivationScoreText');
+            const oxideThicknessText = document.getElementById('oxideThicknessText');
+
+            const dopingLevelSlider = document.getElementById('dopingLevelSlider');
+            const dopingLevelValue = document.getElementById('dopingLevelValue');
+            const lightSourceSlider = document.getElementById('lightSourceSlider');
+            const lightSourceValue = document.getElementById('lightSourceValue');
+            const rubyLineText = document.getElementById('rubyLineText');
+            const rubyGlowText = document.getElementById('rubyGlowText');
+
+            const cr24LabCanvas = document.getElementById('cr24LabCanvas');
+            const lCtx = cr24LabCanvas.getContext('2d');
+            const cr24LabWrapper = document.getElementById('cr24-lab-canvas-wrapper');
+
+            let currentCr24LabMode = 'passivation'; // 'passivation' | 'ruby'
+            let oxideQualPct = 85;  // 0 .. 100%
+            let envSevPct = 55;     // 10 .. 100%
+            let dopingPct = 70;     // 5 .. 100%
+            let lightSrcPct = 80;   // 10 .. 100%
+
+            function computePassivationMetrics() {
+                const q = oxideQualPct / 100;
+                const env = envSevPct / 100;
+                const protection = Math.min(1, Math.max(0, q * (1 - env * 0.45)));
+                const pct = Math.round(protection * 100);
+                const label = pct >= 75 ? 'Bảo vệ rất tốt' : (pct >= 45 ? 'Bảo vệ trung bình' : 'Dễ bị ăn mòn');
+                const nm = (oxideQualPct / 100) * 4.2;
+                return { protection, pct, label, nm };
+            }
+
+            function computeRubyMetrics() {
+                const d = dopingPct / 100;
+                const l = lightSrcPct / 100;
+                const intensity = Math.min(1, d * 0.65 + l * 0.45);
+                const glowPct = Math.round(intensity * 100);
+                const desc = glowPct >= 65 ? 'Đỏ hồng ngọc rực rỡ' : (glowPct >= 35 ? 'Ánh hồng ngọc rõ nét' : 'Ánh hồng dịu');
+                return { d, l, intensity, glowPct, desc };
+            }
+
+            function updateCr24LabReadouts() {
+                oxideQualityValue.textContent = `${oxideQualPct}%`;
+                envSeverityValue.textContent = `${envSevPct}%`;
+
+                const { pct, label, nm } = computePassivationMetrics();
+                passivationScoreText.textContent = `${pct}% • ${label}`;
+                oxideThicknessText.textContent = `~${nm.toFixed(1).replace('.', ',')} nm (Cr₂O₃)`;
+
+                dopingLevelValue.textContent = `${dopingPct}%`;
+                lightSourceValue.textContent = `${lightSrcPct}%`;
+
+                const { glowPct, desc } = computeRubyMetrics();
+                rubyLineText.textContent = 'Al₂O₃:Cr³⁺ (~694,3 nm)';
+                rubyGlowText.textContent = `${glowPct}% • ${desc}`;
+            }
+
+            btnCrLabA.addEventListener('click', () => {
+                currentCr24LabMode = 'passivation';
+                btnCrLabA.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold bg-sky-300 text-slate-950 shadow-cr24-ice transition-all cursor-pointer';
+                btnCrLabB.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-rose-300 hover:text-white transition-all cursor-pointer';
+                passivationPanel.classList.remove('hidden');
+                rubyPanel.classList.add('hidden');
+                cr24LabNoteCard.innerHTML = '<strong class="text-sky-300">Thụ động hóa bề mặt Cr₂O₃:</strong> Khi lớp màng oxit crom (Cr₂O₃) liên tục và bám chắc trên bề mặt kim loại hoặc thép không gỉ, nó tạo hàng rào hóa học ngăn tác nhân ăn mòn xâm nhập sâu.';
+                cr24LabLeftTag.textContent = 'CHẾ ĐỘ A: MÀNG THỤ ĐỘNG Cr₂O₃ & CHỐNG ĂN MÒN';
+                cr24LabLeftTag.className = 'text-sky-300';
+                cr24LabRightTag.textContent = 'HÀNG RÀO OXIT BẢO VỆ NỀN KIM LOẠI';
+            });
+
+            btnCrLabB.addEventListener('click', () => {
+                currentCr24LabMode = 'ruby';
+                btnCrLabB.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold bg-rose-500 text-white shadow-cr24-ruby transition-all cursor-pointer';
+                btnCrLabA.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-sky-300 hover:text-white transition-all cursor-pointer';
+                rubyPanel.classList.remove('hidden');
+                passivationPanel.classList.add('hidden');
+                cr24LabNoteCard.innerHTML = '<strong class="text-rose-300">Quang phổ hồng ngọc &amp; màu sắc hợp chất Cr:</strong> Khi ion Cr³⁺ nằm trong mạng tinh thể Al₂O₃ (corundum), các dải hấp thụ đặc trưng để lộ sắc đỏ hồng ngọc ruby (tâm phát xạ ~694,3 nm) khi được chiếu sáng kích thích.';
+                cr24LabLeftTag.textContent = 'CHẾ ĐỘ B: HỒNG NGỌC RUBY (Al₂O₃:Cr³⁺)';
+                cr24LabLeftTag.className = 'text-rose-300';
+                cr24LabRightTag.textContent = 'HẤP THỤ & PHÁT XẠ ~694,3 nm';
+            });
+
+            oxideQualitySlider.addEventListener('input', (e) => {
+                oxideQualPct = parseInt(e.target.value, 10);
+                updateCr24LabReadouts();
+            });
+            envSeveritySlider.addEventListener('input', (e) => {
+                envSevPct = parseInt(e.target.value, 10);
+                updateCr24LabReadouts();
+            });
+            dopingLevelSlider.addEventListener('input', (e) => {
+                dopingPct = parseInt(e.target.value, 10);
+                updateCr24LabReadouts();
+            });
+            lightSourceSlider.addEventListener('input', (e) => {
+                lightSourcePct = parseInt(e.target.value, 10);
+                updateCr24LabReadouts();
+            });
+
+            function resizeCr24LabCanvas() {
+                const rect = cr24LabWrapper.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                cr24LabCanvas.width = rect.width * dpr;
+                cr24LabCanvas.height = rect.height * dpr;
+                lCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener('resize', resizeCr24LabCanvas);
+            resizeCr24LabCanvas();
+
+            // Các hạt tác nhân ăn mòn tiếp cận bề mặt Cr₂O₃
+            const corrodents = [];
+            for (let i = 0; i < 16; i++) {
+                corrodents.push({
+                    t: i / 16,
+                    xFrac: ((i * 7 + 2) % 15) / 15
+                });
+            }
+
+            function renderCr24Lab(timestamp) {
+                const dpr = window.devicePixelRatio || 1;
+                const width = cr24LabCanvas.width / dpr;
+                const height = cr24LabCanvas.height / dpr;
+                if (width === 0 || height === 0) {
+                    requestAnimationFrame(renderCr24Lab);
+                    return;
+                }
+
+                lCtx.clearRect(0, 0, width, height);
+
+                if (currentCr24LabMode === 'passivation') {
+                    // Mô phỏng lớp màng thụ động Cr₂O₃ ngăn tác nhân ăn mòn xâm nhập nền kim loại
+                    const { protection, pct } = computePassivationMetrics();
+                    const padX = 24;
+                    const envTop = 22;
+                    const envH = Math.max(85, height * 0.34);
+                    const filmY = envTop + envH;
+                    const filmH = Math.max(10, (oxideQualPct / 100) * 20 + 2);
+                    const baseY = filmY + filmH;
+                    const baseH = Math.max(70, height - baseY - 46);
+                    const barW = width - padX * 2;
+
+                    // Vùng môi trường ăn mòn phía trên
+                    lCtx.fillStyle = 'rgba(15, 23, 42, 0.75)';
+                    lCtx.beginPath();
+                    lCtx.roundRect(padX, envTop, barW, envH, [14, 14, 0, 0]);
+                    lCtx.fill();
+
+                    // Màng thụ động Cr₂O₃ ở giữa
+                    if (oxideQualPct > 0) {
+                        lCtx.fillStyle = `rgba(56, 189, 248, ${0.25 + (oxideQualPct / 100) * 0.65})`;
+                        lCtx.fillRect(padX, filmY, barW, filmH);
+                    }
+
+                    // Nền hợp kim / kim loại bên dưới
+                    lCtx.fillStyle = 'rgba(51, 65, 85, 0.65)';
+                    lCtx.beginPath();
+                    lCtx.roundRect(padX, baseY, barW, baseH, [0, 0, 14, 14]);
+                    lCtx.fill();
+
+                    // Các hạt tác nhân ăn mòn: nếu màng Cr₂O₃ yếu / môi trường mạnh thì một số hạt xuyên qua
+                    const speedFactor = 0.004 + (envSevPct / 100) * 0.012;
+                    corrodents.forEach(c => {
+                        c.t = (c.t + speedFactor) % 1;
+                        const px = padX + 18 + c.xFrac * (barW - 36);
+                        const penetrated = (c.xFrac * 100) > pct;
+                        const maxTravel = penetrated ? (envH + filmH + baseH * 0.65) : (envH - 6);
+                        const py = envTop + 8 + c.t * maxTravel;
+
+                        lCtx.beginPath();
+                        lCtx.arc(px, py, 3.8, 0, Math.PI * 2);
+                        lCtx.fillStyle = penetrated ? '#fb7185' : '#fbbf24';
+                        lCtx.fill();
+                    });
+
+                    lCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    lCtx.textAlign = 'left';
+                    lCtx.fillStyle = '#bae6fd';
+                    lCtx.fillText(`MÀNG Cr₂O₃ (${oxideQualPct}%) • CHỐNG ĂN MÒN: ${pct}%`, padX + 12, envTop + 18);
+                    lCtx.fillStyle = '#cbd5e1';
+                    lCtx.fillText('NỀN KIM LOẠI / THÉP KHÔNG GỈ', padX + 12, baseY + 18);
+                } else {
+                    // Mô phỏng tinh thể hồng ngọc ruby (Al₂O₃:Cr³⁺) hấp thụ ánh sáng kích thích & phát xạ đỏ ruby ~694,3 nm
+                    const { d, intensity, glowPct } = computeRubyMetrics();
+                    const cy = height * 0.46;
+                    const srcX = Math.max(24, width * 0.08);
+                    const gemX = width * 0.34;
+                    const gemW = Math.max(130, width * 0.32);
+                    const gemH = Math.min(165, height * 0.52);
+                    const gemY = cy - gemH / 2;
+                    const outEndX = width - 24;
+
+                    // Chùm sáng kích thích đi vào tinh thể ruby
+                    const inGrad = lCtx.createLinearGradient(srcX, 0, gemX, 0);
+                    inGrad.addColorStop(0, `rgba(56, 189, 248, ${0.15 + (lightSrcPct / 100) * 0.45})`);
+                    inGrad.addColorStop(1, `rgba(52, 211, 153, ${0.15 + (lightSrcPct / 100) * 0.45})`);
+                    lCtx.fillStyle = inGrad;
+                    lCtx.beginPath();
+                    lCtx.moveTo(srcX, cy - 8);
+                    lCtx.lineTo(gemX, cy - 16);
+                    lCtx.lineTo(gemX, cy + 16);
+                    lCtx.lineTo(srcX, cy + 8);
+                    lCtx.closePath();
+                    lCtx.fill();
+
+                    // Khối tinh thể hồng ngọc ruby (Al₂O₃:Cr³⁺)
+                    const pulse = 0.88 + 0.12 * Math.sin(timestamp * 0.01);
+                    const rubyFill = lCtx.createRadialGradient(gemX + gemW / 2, cy, 8, gemX + gemW / 2, cy, gemW * 0.75);
+                    rubyFill.addColorStop(0, `rgba(251, 113, 133, ${0.25 + d * 0.55 * pulse})`);
+                    rubyFill.addColorStop(1, `rgba(190, 18, 60, ${0.22 + d * 0.45})`);
+
+                    lCtx.fillStyle = rubyFill;
+                    lCtx.strokeStyle = 'rgba(253, 164, 175, 0.75)';
+                    lCtx.lineWidth = 2;
+                    lCtx.beginPath();
+                    lCtx.roundRect(gemX, gemY, gemW, gemH, 20);
+                    lCtx.fill();
+                    lCtx.stroke();
+
+                    // Các tâm ion Cr³⁺ bên trong tinh thể ruby
+                    const ionCols = 4;
+                    const ionRows = 3;
+                    for (let r = 0; r < ionRows; r++) {
+                        for (let c = 0; c < ionCols; c++) {
+                            const ix = gemX + 24 + ((c + 0.5) / ionCols) * (gemW - 48);
+                            const iy = gemY + 24 + ((r + 0.5) / ionRows) * (gemH - 48);
+                            lCtx.beginPath();
+                            lCtx.arc(ix, iy, 3.5 + d * 2.5, 0, Math.PI * 2);
+                            lCtx.fillStyle = `rgba(255, 228, 230, ${0.35 + intensity * 0.65})`;
+                            lCtx.fill();
+                        }
+                    }
+
+                    // Ánh sáng đỏ hồng ngọc ruby phát ra / truyền qua bên phải
+                    const outH = 6 + intensity * 22;
+                    const outGrad = lCtx.createLinearGradient(gemX + gemW, 0, outEndX, 0);
+                    outGrad.addColorStop(0, `rgba(244, 63, 94, ${0.35 + intensity * 0.55 * pulse})`);
+                    outGrad.addColorStop(1, 'rgba(244, 63, 94, 0.06)');
+                    lCtx.fillStyle = outGrad;
+                    lCtx.beginPath();
+                    lCtx.moveTo(gemX + gemW, cy - outH * 0.65);
+                    lCtx.lineTo(outEndX, cy - outH);
+                    lCtx.lineTo(outEndX, cy + outH);
+                    lCtx.lineTo(gemX + gemW, cy + outH * 0.65);
+                    lCtx.closePath();
+                    lCtx.fill();
+
+                    lCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    lCtx.textAlign = 'center';
+                    lCtx.fillStyle = '#fda4af';
+                    lCtx.fillText(`HỒNG NGỌC RUBY (Cr³⁺ ${dopingPct}%)`, gemX + gemW / 2, gemY - 12);
+                    lCtx.fillStyle = '#fb7185';
+                    lCtx.fillText(`~694,3 nm • ${glowPct}%`, (gemX + gemW + outEndX) / 2, cy - outH - 10);
+                }
+
+                requestAnimationFrame(renderCr24Lab);
+            }
+
+            updateCr24LabReadouts();
+            requestAnimationFrame(renderCr24Lab);
+
+
+            // =========================================================================
+            // 5. BÀI TRẮC NGHIỆM 3 CÂU HỎI VỀ CHROMIUM
+            // =========================================================================
+            const cr24QuizData = [
+                {
+                    question: '1. Cấu hình electron đặc biệt của nguyên tử Chromium (Z = 24) là gì?',
+                    options: [
+                        '[Ar] 3d⁵ 4s¹ — phân lớp 3d bán bão hòa (5 electron độc thân) cùng 4s¹',
+                        '[Ar] 3d⁴ 4s² — có 2 electron đầy đủ ở lớp 4s',
+                        '[Ne] 3s² 3p⁶ — có cấu hình khí hiếm bão hòa'
+                    ],
+                    correct: 0,
+                    explanation: 'Chính xác! Chromium có số hiệu nguyên tử 24, nguyên tử khối chuẩn ~51,996 u và cấu hình [Ar] 3d⁵ 4s¹ (phân bố lớp vỏ 2, 8, 13, 1) với phân lớp 3d bán bão hòa đặc trưng.'
+                },
+                {
+                    question: '2. Ai là người phát hiện Chromium năm 1797 từ khoáng vật crocoite (PbCrO₄), và tên gọi gắn với ý nghĩa nào?',
+                    options: [
+                        'Louis Nicolas Vauquelin — từ chữ Hy Lạp "chroma" nghĩa là màu sắc',
+                        'Humphry Davy — từ chữ Latinh nghĩa là ánh bạc',
+                        'Antoine Lavoisier — từ tên của hành tinh sao Thổ'
+                    ],
+                    correct: 0,
+                    explanation: 'Đúng vậy! Năm 1797, Louis Nicolas Vauquelin phát hiện nguyên tố trong crocoite (PbCrO₄) và đặt tên Chromium từ "chroma" (màu sắc) do các hợp chất crom có nhiều sắc màu đặc trưng.'
+                },
+                {
+                    question: '3. Vì sao thép không gỉ chứa Chromium chống ăn mòn tốt, và ion Cr³⁺ tạo nên đá quý nào trong Al₂O₃?',
+                    options: [
+                        'Tạo lớp màng thụ động Cr₂O₃ chống ăn mòn; Cr³⁺ trong Al₂O₃ tạo hồng ngọc ruby',
+                        'Do Chromium có tính phóng xạ mạnh tự làm sạch bề mặt; Cr³⁺ tạo ngọc trai',
+                        'Do Chromium làm thép tan chảy ở nhiệt độ phòng; Cr³⁺ tạo kim cương'
+                    ],
+                    correct: 0,
+                    explanation: 'Tuyệt vời! Lớp màng oxit Cr₂O₃ bảo vệ bề mặt chống ăn mòn hiệu quả, còn ion Cr³⁺ trong tinh thể corundum (Al₂O₃) tạo sắc đỏ hồng ngọc ruby nổi tiếng.'
+                }
+            ];
+
+            const cr24QuizContainer = document.getElementById('cr24QuizContainer');
+            const cr24QuizScore = document.getElementById('cr24QuizScore');
+            const resetCr24QuizBtn = document.getElementById('resetCr24QuizBtn');
+            let cr24QuizAnswers = [null, null, null];
+
+            function renderCr24Quiz() {
+                cr24QuizContainer.innerHTML = '';
+                let score = 0;
+                cr24QuizAnswers.forEach((ans, idx) => {
+                    if (ans === cr24QuizData[idx].correct) score++;
+                });
+                cr24QuizScore.textContent = `${score} / ${cr24QuizData.length}`;
+
+                cr24QuizData.forEach((q, qIdx) => {
+                    const card = document.createElement('div');
+                    card.className = 'p-5 rounded-2xl bg-slate-950/90 border border-slate-800 flex flex-col justify-between space-y-4';
+
+                    const title = document.createElement('h4');
+                    title.className = 'font-bold text-white text-sm sm:text-base leading-snug';
+                    title.textContent = q.question;
+                    card.appendChild(title);
+
+                    const optsBox = document.createElement('div');
+                    optsBox.className = 'space-y-2';
+
+                    q.options.forEach((optText, oIdx) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        const chosen = cr24QuizAnswers[qIdx];
+                        const answered = chosen !== null;
+
+                        let cls = 'w-full text-left p-3 rounded-xl border text-xs sm:text-sm transition-all cursor-pointer ';
+                        if (!answered) {
+                            cls += 'bg-slate-900/90 border-slate-800 hover:border-sky-400/60 text-slate-200';
+                        } else if (oIdx === q.correct) {
+                            cls += 'bg-emerald-950/75 border-emerald-400 text-emerald-200 font-semibold';
+                        } else if (oIdx === chosen) {
+                            cls += 'bg-rose-950/75 border-rose-500 text-rose-200';
+                        } else {
+                            cls += 'bg-slate-900/40 border-slate-800/60 text-slate-500';
+                        }
+
+                        btn.className = cls;
+                        btn.textContent = optText;
+                        btn.disabled = answered;
+                        btn.addEventListener('click', () => {
+                            cr24QuizAnswers[qIdx] = oIdx;
+                            renderCr24Quiz();
+                        });
+                        optsBox.appendChild(btn);
+                    });
+
+                    card.appendChild(optsBox);
+
+                    const fb = document.createElement('div');
+                    if (cr24QuizAnswers[qIdx] !== null) {
+                        const ok = cr24QuizAnswers[qIdx] === q.correct;
+                        fb.className = `p-3 rounded-xl text-xs leading-relaxed ${
+                            ok
+                                ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-300'
+                                : 'bg-rose-500/10 border border-rose-500/30 text-rose-300'
+                        }`;
+                        fb.innerHTML = `<strong>${ok ? 'Chính xác!' : 'Chưa đúng!'}</strong> ${q.explanation}`;
+                    } else {
+                        fb.className = 'text-[11px] font-mono text-slate-500';
+                        fb.textContent = 'Nhấp vào một đáp án để chấm điểm tự động và xem giải thích chi tiết.';
+                    }
+                    card.appendChild(fb);
+
+                    cr24QuizContainer.appendChild(card);
+                });
+            }
+
+            resetCr24QuizBtn.addEventListener('click', () => {
+                cr24QuizAnswers = [null, null, null];
+                renderCr24Quiz();
+            });
+
+            renderCr24Quiz();
+        });
+    </script>
+</body>
+</html>
